@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Mahim Modassir | Resume & Portfolio</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#121212',
+            darkCard: '#1e1e1e',
+            accentGreen: '#22c55e',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    /* Masonry Layout */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    @media (min-width: 1280px) {
+      .masonry-grid { column-count: 4; }
+    }
+    @media (min-width: 1536px) {
+      .masonry-grid { column-count: 5; }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+    }
+
+    /* Gallery tiles: same size, nothing cropped */
+    .gallery-item img, .gallery-item video {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      height: auto;
+      object-fit: contain !important;
+      background: #181818;
+    }
+
+    /* Resume Paper Styling */
+    .resume-paper {
+      background-color: #ffffff;
+      color: #1a1a1a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Admin-only elements hidden by default */
+    .admin-only {
+      display: none !important;
+    }
+    body.is-admin .admin-only {
+      display: inline-flex !important;
+    }
+
+    /* Print Formatting */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      header, .no-print, .status-badge, #admin-indicator, #edit-modal, #lightbox-modal, #photo-upload-modal, #video-upload-modal, #avatar-upload-modal {
+        display: none !important;
+      }
+      #resume-view {
+        display: block !important;
+        padding: 0 !important;
+        background-color: transparent !important;
+      }
+      .resume-paper {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        font-size: 11px !important;
+      }
+
+      /* Force the two-column resume layout even though Tailwind's
+         sm:/md: breakpoints don't reliably apply in print contexts */
+      .resume-paper header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+      .resume-paper > div.grid {
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        column-gap: 2rem !important;
+      }
+      .resume-paper > div.grid > div.md\:col-span-8 {
+        grid-column: span 8 / span 8 !important;
+      }
+      .resume-paper > div.grid > div.md\:col-span-4 {
+        grid-column: span 4 / span 4 !important;
+        border-top: none !important;
+        border-left: 1px solid #e5e7eb !important;
+        padding-left: 1.5rem !important;
+        padding-top: 0 !important;
+      }
+
+      /* Guarantee the profile photo renders even if JS hasn't
+         finished swapping in a saved avatar yet */
+      #resume-profile-img {
+        display: block !important;
+        visibility: visible !important;
+      }
+
+      /* Avoid ugly mid-section page breaks */
+      .resume-paper h2 {
+        break-after: avoid !important;
+      }
+      .resume-paper h3 {
+        break-after: avoid !important;
+      }
+      .resume-paper > div.grid > div > div {
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#121212] text-gray-100 font-sans min-h-screen antialiased selection:bg-gray-700 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-[#121212]/95 backdrop-blur-md border-b border-white/10 px-3.5 sm:px-10 py-3 sm:py-4 flex justify-between items-center relative no-print">
+    <div class="flex items-center gap-3 sm:gap-6">
+      <button onclick="goTo('portfolio')" id="nav-brand-btn" class="font-bold text-[11px] sm:text-sm tracking-[0.15em] sm:tracking-[0.2em] uppercase text-gray-400 hover:text-white transition whitespace-nowrap">
+        PORTFOLIO
+      </button>
+      <button id="nav-resume-btn" onclick="goTo('resume')" class="text-white border-b-2 border-white pb-0.5 tracking-widest font-bold text-[11px] sm:text-sm whitespace-nowrap">
+        RESUME
+      </button>
+    </div>
+
+    <!-- Centered Name Header -->
+    <div class="hidden md:block absolute left-1/2 -translate-x-1/2 text-center pointer-events-none">
+      <span class="font-bold text-xs sm:text-sm tracking-[0.25em] uppercase text-white/95">
+        MAHIM MODASSIR
+      </span>
+    </div>
+
+    <!-- Right Header Controls -->
+    <ul class="flex items-center gap-3 sm:gap-7 text-gray-400 font-semibold text-xs tracking-wider uppercase">
+      <li>
+        <a href="mailto:mahim.desk@gmail.com" title="Email Me" class="hover:text-white transition-colors text-sm sm:text-base">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.fb.com/mahim.modassir" target="_blank" rel="noopener" title="Facebook" class="hover:text-white transition-colors text-sm sm:text-base">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/mahim-modassir" target="_blank" rel="noopener" title="LinkedIn" class="hover:text-white transition-colors text-sm sm:text-base">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </li>
+      <li class="pl-2 border-l border-white/20 admin-only">
+        <button onclick="toggleImageModal()" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-[11px] font-medium tracking-normal capitalize items-center gap-1.5 transition whitespace-nowrap">
+          <i class="fa-solid fa-pen-to-square text-xs"></i>
+          <span>Manage Portfolio</span>
+        </button>
+      </li>
+    </ul>
+  </header>
+
+  <!-- Admin Mode Status Floating Badge -->
+  <div id="admin-indicator" class="admin-only fixed top-20 left-6 z-30 bg-amber-500 text-black font-bold px-3 py-1.5 rounded-full text-[11px] shadow-2xl items-center gap-2 border border-amber-300 transition">
+    <span class="w-2 h-2 bg-black rounded-full animate-ping"></span>
+    <span>Admin Unlocked</span>
+    <button onclick="lockAdminMode()" class="ml-1 bg-black/20 hover:bg-black/40 text-black px-2 py-0.5 rounded text-[10px] uppercase font-bold" title="Lock Admin Mode">
+      Lock
+    </button>
+  </div>
+
+  <main class="w-full">
+
+    <section id="resume-view" class="py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-center bg-[#f3f4f6]">
+      
+      <div class="resume-paper w-full max-w-[880px] p-8 sm:p-14 text-[#222222] rounded-xs relative">
+        
+        <!-- Header Section -->
+        <header class="border-b border-gray-300 pb-6 mb-8 flex flex-col-reverse sm:flex-row justify-between items-start sm:items-center gap-6">
+          <div class="flex-1">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-black uppercase mb-1">
+              MD MAHIM MODASSIR
+            </h1>
+            <p class="text-xs sm:text-sm font-semibold text-gray-700 tracking-wide mb-3">
+              Graphic Designer • Video Editor • Social Media Manager
+            </p>
+
+            <!-- Contact Row 1 -->
+            <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-gray-800 mb-1">
+              <a href="mailto:mahim.desk@gmail.com" class="flex items-center gap-1.5 hover:underline">
+                <i class="fa-regular fa-envelope text-gray-600"></i> mahim.desk@gmail.com
+              </a>
+              <span class="text-gray-400">|</span>
+              <a href="tel:01833775831" class="flex items-center gap-1.5 hover:underline">
+                <i class="fa-solid fa-phone text-gray-600"></i> 01833775831
+              </a>
+              <span class="text-gray-400">|</span>
+              <span class="flex items-center gap-1.5 text-gray-700">
+                <i class="fa-solid fa-location-dot text-gray-600"></i> Dhaka, Bangladesh
+              </span>
+            </div>
+
+            <!-- Contact Row 2 -->
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-800 font-medium mt-2">
+              <button onclick="goTo('portfolio')" class="flex items-center gap-1 font-bold text-black hover:underline cursor-pointer">
+                <i class="fa-solid fa-palette text-gray-700"></i> Portfolio
+              </button>
+              <span class="text-gray-400">|</span>
+              <a href="https://www.fb.com/mahim.modassir" target="_blank" class="flex items-center gap-1 hover:underline">
+                <i class="fa-brands fa-facebook text-gray-600"></i> fb.com/mahim.modassir
+              </a>
+              <span class="text-gray-400">|</span>
+              <a href="https://www.linkedin.com/in/mahim-modassir" target="_blank" class="flex items-center gap-1 hover:underline">
+                <i class="fa-brands fa-linkedin text-gray-600"></i> linkedin.com/in/mahim-modassir
+              </a>
+            </div>
+          </div>
+
+          <!-- Circular Profile Picture Frame -->
+          <div class="flex-shrink-0 self-center sm:self-start relative group">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-gray-300 shadow-md p-1 bg-white flex items-center justify-center relative">
+              <img id="resume-profile-img" src="profile.png?v=2" alt="Md Mahim Modassir" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/150x150/1e1e1e/ffffff?text=MMM';">
+            </div>
+
+            <!-- Admin Change Photo Overlay Badge -->
+            <button onclick="toggleAvatarModal()" class="admin-only absolute bottom-0 right-0 bg-black hover:bg-gray-800 text-white w-8 h-8 rounded-full flex items-center justify-center border-2 border-white shadow-lg transition-transform hover:scale-110" title="Change Profile Picture">
+              <i class="fa-solid fa-camera text-xs"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Two-Column Main Content -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs leading-relaxed">
+          
+          <!-- LEFT COLUMN -->
+          <div class="md:col-span-8 space-y-7">
+            
+            <!-- About Me -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-2 tracking-wide">
+                About Me
+              </h2>
+              <p class="text-gray-700 leading-normal">
+                A creative and adaptive individual with a passion for creation and a strong work ethic, with proven ability to learn quickly and work effectively in a team environment. Bringing <strong class="font-bold text-black">4 years of practical experience</strong> in graphic design, social media management, event management, outreach, and team leadership.
+              </p>
+            </div>
+
+            <!-- Experience Section -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-3 tracking-wide">
+                Experience
+              </h2>
+
+              <div class="space-y-4">
+                                <div>
+                  <div class="flex justify-between items-baseline mb-0.5">
+                    <h3 class="font-bold text-sm text-black"><a href="https://youcanglobal.org/" target="_blank" rel="noopener noreferrer" class="hover:underline">Young Climate Action Network (YOUCAN)</a></h3>
+                    <span class="text-[11px] text-gray-500 font-medium">2025 - Present</span>
+                  </div>
+                  <div class="ml-1 pl-3 border-l border-gray-300 space-y-0.5">
+                    <div class="relative font-semibold text-black"><span class="absolute -left-[15.5px] top-1.5 w-1.5 h-1.5 rounded-full bg-black"></span>Finance, Compliance &amp; Creative Media Coordinator</div>
+                    <div class="relative italic text-gray-600"><span class="absolute -left-[15.5px] top-1.5 w-1.5 h-1.5 rounded-full bg-gray-300"></span>Creative Media &amp; Technology Coordinator</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-baseline mb-0.5">
+                    <h3 class="font-bold text-sm text-black"><span id="dacooz-name">DacooZ Gear</span></h3>
+                    <span class="text-[11px] text-gray-500 font-medium">2026 - Present</span>
+                  </div>
+                  <div class="italic text-gray-600 font-medium">Proprietor</div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-baseline mb-0.5">
+                    <h3 class="font-bold text-sm text-black"><a href="https://www.facebook.com/ndnsc.official" target="_blank" rel="noopener noreferrer" class="hover:underline">Notre Dame Nature Study Club</a></h3>
+                    <span class="text-[11px] text-gray-500 font-medium">2024 - 2026</span>
+                  </div>
+                  <div class="italic text-gray-600 font-medium">General Secretary, Creatives &amp; Branding</div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-baseline mb-0.5">
+                    <h3 class="font-bold text-sm text-black"><a href="https://www.facebook.com/ndesc.official" target="_blank" rel="noopener noreferrer" class="hover:underline">Notre Dame Eco &amp; Space Club</a></h3>
+                    <span class="text-[11px] text-gray-500 font-medium">2024 - 2026</span>
+                  </div>
+                  <div class="italic text-gray-600 font-medium">President, Outreach</div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-baseline mb-0.5">
+                    <h3 class="font-bold text-sm text-black">Hater Kaj Agamir Baj</h3>
+                    <span class="text-[11px] text-gray-500 font-medium">2024 - 2025</span>
+                  </div>
+                  <div class="italic text-gray-600 font-medium">Chief Technology Officer</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-3 tracking-wide">
+                Achievements
+              </h2>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li><strong class="font-semibold text-black"><a href="https://facebook.com/events/s/nabil-group-presents-casecatio/4193498864282208/" target="_blank" rel="noopener noreferrer" class="hover:underline">Finalist, Casecation 2026</a></strong><div class="pl-4">Only first-year team to reach the finals</div></li>
+                <li><strong class="font-semibold text-black"><a href="https://www.facebook.com/BUPCreadive" target="_blank" rel="noopener noreferrer" class="hover:underline">Semi-Finalist, CREADIVE 2026: 360° Marketing Competition</a></strong><div class="pl-4">Only first-year team to reach the semi-finals</div></li>
+                <li><strong class="font-semibold text-black"><a href="https://www.facebook.com/share/1AzmQDbPSx/" target="_blank" rel="noopener noreferrer" class="hover:underline">Semi-Finalist, Advent HR</a></strong><div class="pl-4">HR competition</div></li>
+              </ul>
+            </div>
+
+<!-- Events Section -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-3 tracking-wide">
+                Key Events & Leadership
+              </h2>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li><strong class="font-semibold text-black">Lead Graphic Designer</strong>, National Nature Summit 2025</li>
+                <li><strong class="font-semibold text-black">Graphics &amp; Design Lead</strong>, National NextGen Business</li>
+                <li><strong class="font-semibold text-black">Co-Lead of Communication</strong>, LCOY Bangladesh 2026</li>
+                <li><strong class="font-semibold text-black">Organizer (2025) &amp; Advisor (2026)</strong>, National Earth and Space Summit</li>
+                <li><strong class="font-semibold text-black">IT &amp; Venue Management Team</strong>, Energy Talk 2</li>
+                <li><strong class="font-semibold text-black">Organizing Team</strong>, Voices for Hope: National Roundtable on Mental Health and Suicide Prevention</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="md:col-span-4 space-y-7 border-t md:border-t-0 md:border-l border-gray-200 md:pl-6 pt-6 md:pt-0">
+
+            <!-- Education -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-2 tracking-wide">
+                Education
+              </h2>
+              <div class="space-y-3">
+                <div>
+                  <h3 class="font-bold text-black">Bangladesh University of Professionals</h3>
+                  <div class="text-gray-600 text-[11px]">BBA • Finance and Banking</div>
+                  <div class="text-gray-500 text-[11px]">2026 - Ongoing | CGPA: 3.61</div>
+                </div>
+                <div>
+                  <h3 class="font-bold text-black">Notre Dame College</h3>
+                  <div class="text-gray-600 text-[11px]">HSC • Commerce</div>
+                  <div class="text-gray-500 text-[11px]">2024 - 2025 | GPA: 5.00</div>
+                </div>
+                <div>
+                  <h3 class="font-bold text-black">Adamjee Cantonment Public School</h3>
+                  <div class="text-gray-600 text-[11px]">SSC • Commerce</div>
+                  <div class="text-gray-500 text-[11px]">2022 - 2023 | GPA: 5.00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-2 tracking-wide">
+                Skills
+              </h2>
+              <div class="space-y-3">
+                <div>
+                  <div class="font-bold text-black">Graphic Design:</div>
+                  <p class="text-gray-700">Adobe Photoshop, Illustrator, Figma, Canva</p>
+                </div>
+                <div>
+                  <div class="font-bold text-black">Video Editing:</div>
+                  <p class="text-gray-700">DaVinci Resolve, After Effects, CapCut, Filmora</p>
+                </div>
+                <div>
+                  <div class="font-bold text-black">Strengths:</div>
+                  <p class="text-gray-700">Social Media Content, Visual Branding, Team Leadership, Communication</p>
+                </div>
+                <div>
+                  <div class="font-bold text-black">Office Tools:</div>
+                  <p class="text-gray-700">Microsoft Office, Google Docs, WPS Office</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div>
+              <h2 class="text-sm font-bold uppercase text-black border-b border-gray-200 pb-1 mb-2 tracking-wide">
+                Languages
+              </h2>
+              <ul class="space-y-0.5 text-gray-700">
+                <li><strong class="font-semibold text-black">Bengali</strong> - Native</li>
+                <li><strong class="font-semibold text-black">English</strong> - Fluent</li>
+                <li><strong class="font-semibold text-black">Hindi</strong> - Conversational</li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Resume Footer -->
+      <div class="mt-8 text-center text-xs text-gray-600 space-y-2 no-print">
+        <div class="flex items-center justify-center gap-3">
+          <span>Contact via <a href="mailto:mahim.desk@gmail.com" class="text-red-500 font-bold hover:underline inline-flex items-center gap-1"><i class="fa-regular fa-envelope"></i> Email</a></span>
+          <span class="text-gray-400">•</span>
+          <span>Check out my <button onclick="goTo('portfolio')" class="text-red-500 font-bold hover:underline inline-flex items-center gap-1"><i class="fa-solid fa-palette"></i> Portfolio</button></span>
+        </div>
+        <p class="text-gray-500 text-[11px]">
+          Press <kbd class="px-1.5 py-0.5 bg-gray-200 text-gray-800 rounded font-mono text-[10px]">CTRL+P</kbd> to print or save this resume as PDF.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="portfolio-view" class="p-4 sm:p-6 max-w-[1920px] mx-auto hidden">
+      <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-2">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <span>Visual Works & Projects</span>
+          </h2>
+          <p class="text-xs text-gray-400 mt-1">Click on any project, photo, or video to open in full canvas mode.</p>
+        </div>
+        
+        <!-- Admin Controls in Gallery Toolbar -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="togglePhotoModal()" class="admin-only bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-semibold items-center gap-2 shadow-lg transition">
+            <i class="fa-solid fa-image"></i> Add Photos
+          </button>
+          <button onclick="toggleVideoModal()" class="admin-only bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg text-xs font-semibold items-center gap-2 shadow-lg transition">
+            <i class="fa-solid fa-video"></i> Add Video
+          </button>
+          <button onclick="toggleImageModal()" class="admin-only bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-xs font-semibold items-center gap-2 shadow-lg transition">
+            <i class="fa-solid fa-folder-plus"></i> Add Project Group
+          </button>
+        </div>
+      </div>
+
+      <!-- Masonry Project Grid -->
+      <div id="portfolio-grid" class="space-y-10">
+        <!-- Dynamic project/photo/video cards rendered via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 hidden no-print transition-all duration-300">
+    
+    <!-- Lightbox Header Controls -->
+    <div class="flex items-center justify-between z-10 py-2 px-2 sm:px-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-white truncate max-w-[250px] sm:max-w-md">Project Title</h3>
+        <span id="lightbox-counter" class="bg-white/10 text-gray-300 px-2.5 py-0.5 rounded-full text-xs font-mono">1 / 1</span>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <a id="lightbox-open-raw" href="#" target="_blank" class="text-gray-400 hover:text-white text-xs bg-white/10 px-3 py-1.5 rounded-md flex items-center gap-1.5 transition" title="Open Source">
+          <i class="fa-solid fa-up-right-from-square text-xs"></i>
+          <span class="hidden sm:inline">Original Link</span>
+        </a>
+        <button onclick="closeLightbox()" class="text-gray-400 hover:text-white text-2xl px-2 py-1 transition cursor-pointer" title="Close (Esc)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lightbox Main Content Area -->
+    <div class="relative flex-1 flex items-center justify-center my-2 overflow-hidden group">
+      <!-- Previous Button -->
+      <button onclick="prevLightboxImage()" id="lightbox-prev-btn" class="absolute left-2 sm:left-6 z-20 bg-black/60 hover:bg-black/90 text-white w-12 h-12 rounded-full flex items-center justify-center transition border border-white/20 shadow-2xl focus:outline-none" title="Previous (Left Arrow)">
+        <i class="fa-solid fa-chevron-left text-lg"></i>
+      </button>
+
+      <!-- Active Content Container -->
+      <div id="lightbox-media-container" class="relative max-w-full max-h-[80vh] w-full h-full flex items-center justify-center p-2">
+        <img id="lightbox-image" src="" alt="Full Canvas View" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-all duration-200 select-none">
+        <div id="lightbox-video-wrapper" class="hidden w-full max-w-4xl h-[70vh] flex items-center justify-center">
+          <!-- Dynamically inserted iframe or video player -->
+        </div>
+      </div>
+
+      <!-- Next Button -->
+      <button onclick="nextLightboxImage()" id="lightbox-next-btn" class="absolute right-2 sm:right-6 z-20 bg-black/60 hover:bg-black/90 text-white w-12 h-12 rounded-full flex items-center justify-center transition border border-white/20 shadow-2xl focus:outline-none" title="Next (Right Arrow)">
+        <i class="fa-solid fa-chevron-right text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom Thumbnail Carousel -->
+    <div id="lightbox-thumbnails-container" class="py-2 flex justify-center items-center gap-2 overflow-x-auto max-w-4xl mx-auto border-t border-white/10 w-full px-4">
+      <!-- Thumbnails populated dynamically -->
+    </div>
+  </div>
+
+  <!-- WhatsApp Message Me Button -->
+  <a href="https://wa.me/8801833775831" target="_blank" rel="noopener noreferrer" class="no-print fixed bottom-20 right-6 z-30 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-full font-semibold text-xs shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105 border border-emerald-400/50">
+    <i class="fa-brands fa-whatsapp text-sm"></i>
+    <span>Message Me</span>
+  </a>
+
+  <!-- Floating Status Badge -->
+  <div class="status-badge fixed bottom-6 right-6 z-30 bg-white text-gray-900 px-4 py-2 rounded-full font-semibold text-xs shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105 border border-gray-200/50">
+    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+    <span>Available for work</span>
+  </div>
+
+  <!-- Resume Profile Picture Manager Modal -->
+  <div id="avatar-upload-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-[#1e1e1e] border border-white/10 rounded-xl w-full max-w-md p-6 shadow-2xl text-white relative flex flex-col">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i class="fa-solid fa-user-gear text-amber-400"></i> Update Profile Picture
+        </h3>
+        <button onclick="toggleAvatarModal()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-gray-300 font-semibold mb-1">Image URL</label>
+          <div class="flex gap-2">
+            <input type="text" id="avatar-url-input" placeholder="Paste direct image link (https://...)" class="flex-1 bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+            <button onclick="handleAvatarUrlUpdate()" class="bg-amber-500 hover:bg-amber-400 text-black font-bold px-3 py-2 rounded-lg transition">Apply</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-white/10">
+          <label class="block text-gray-300 font-semibold mb-1">Or Upload Local Image File</label>
+          <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatarFileUpload(event)" class="block w-full text-xs text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer">
+        </div>
+
+        <div class="pt-3 border-t border-white/10 flex justify-between items-center">
+          <button onclick="resetAvatarToDefault()" class="text-xs text-red-400 hover:underline">Reset to Default Photo</button>
+          <button onclick="toggleAvatarModal()" class="bg-white text-black font-semibold px-4 py-1.5 rounded-lg hover:bg-gray-200 transition">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Manager Modal -->
+  <div id="edit-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-[#1e1e1e] border border-white/10 rounded-xl w-full max-w-2xl p-6 shadow-2xl text-white max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10 flex-shrink-0">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i class="fa-solid fa-folder-plus text-indigo-400"></i> Manage Project Groups
+        </h3>
+        <button onclick="toggleImageModal()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="space-y-5 overflow-y-auto pr-1 flex-1">
+        
+        <!-- Section A: Add New Project Group -->
+        <div class="bg-black/40 p-4 rounded-xl border border-white/10">
+          <label class="block text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">1. Create New Project Group</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+            <input type="text" id="new-project-title" placeholder="Project Title (e.g., National Nature Summit)" class="bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+            <input type="text" id="new-project-category" placeholder="Category (e.g., Graphic Design, Posters)" class="bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+          </div>
+          <button onclick="addNewProjectGroup()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-folder-plus"></i> Create Project Group
+          </button>
+        </div>
+
+        <!-- Section B: Add Images to Existing Project -->
+        <div class="bg-black/40 p-4 rounded-xl border border-white/10 space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-indigo-400">2. Add Photos to a Project</label>
+          
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Select Target Project:</label>
+            <select id="target-project-select" onchange="renderProjectImageList()" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Add Image URL Input -->
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Image URL:</label>
+            <div class="flex gap-2">
+              <input type="text" id="new-image-url" placeholder="Paste direct image link (https://...)" class="flex-1 bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+              <button onclick="addImageToSelectedProject()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap">
+                Add Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Local File Upload Option -->
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Or Upload Local Image File:</label>
+            <input type="file" id="file-upload" accept="image/*" onchange="handleFileUpload(event)" class="block w-full text-xs text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Section C: Manage Photos in Selected Project -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400">Project Images (<span id="modal-img-count">0</span>)</label>
+            <button onclick="deleteSelectedProject()" class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1">
+              <i class="fa-solid fa-trash"></i> Delete Selected Project
+            </button>
+          </div>
+          <div id="modal-img-list" class="max-h-48 overflow-y-auto space-y-2 pr-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-center flex-shrink-0">
+        <button onclick="resetDefaultProjects()" class="text-xs text-amber-400 hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-rotate-left"></i> Reset to Default Drive Photos
+        </button>
+        <button onclick="toggleImageModal()" class="bg-white text-black font-semibold text-xs px-5 py-2 rounded-lg hover:bg-gray-200 transition">
+          Done
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bulk Photo Upload Modal -->
+  <div id="photo-upload-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-[#1e1e1e] border border-white/10 rounded-xl w-full max-w-lg p-6 shadow-2xl text-white relative flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10 flex-shrink-0">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Bulk Upload Photos
+        </h3>
+        <button onclick="togglePhotoModal()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div id="drop-zone" class="border-2 border-dashed border-gray-500 hover:border-emerald-500 bg-black/40 hover:bg-black/60 rounded-xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-200">
+        <div id="drop-zone-status" class="flex flex-col items-center justify-center pointer-events-none">
+          <i class="fa-solid fa-images text-4xl text-gray-400 mb-3"></i>
+          <p class="text-sm font-semibold">Drag & Drop photos here</p>
+          <p class="text-xs text-gray-500 mt-1">or click to browse files</p>
+        </div>
+        <input type="file" id="bulk-file-upload" multiple accept="image/*" class="hidden" onclick="event.stopPropagation()">
+      </div>
+      
+      <!-- Modal Footer -->
+      <div class="mt-4 pt-3 border-t border-white/10 flex justify-end flex-shrink-0">
+        <button onclick="togglePhotoModal()" class="bg-white text-black font-semibold text-xs px-5 py-2 rounded-lg hover:bg-gray-200 transition">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Video Upload Modal -->
+  <div id="video-upload-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-[#1e1e1e] border border-white/10 rounded-xl w-full max-w-lg p-6 shadow-2xl text-white relative flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-white/10 flex-shrink-0">
+        <h3 class="text-lg font-bold flex items-center gap-2">
+          <i class="fa-solid fa-video text-purple-400"></i> Add Video Content
+        </h3>
+        <button onclick="toggleVideoModal()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-gray-300 font-semibold mb-1">Video Title</label>
+          <input type="text" id="video-title" placeholder="e.g., Campaign Commercial / Promo Video" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+        </div>
+
+        <div>
+          <label class="block text-gray-300 font-semibold mb-1">Video Link (YouTube, Vimeo, Google Drive, or Direct MP4)</label>
+          <input type="text" id="video-url" placeholder="https://www.youtube.com/watch?v=... or Drive video link" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+          <p class="text-[10px] text-gray-400 mt-1">Supports YouTube, Vimeo, Google Drive video previews, or MP4 links.</p>
+        </div>
+
+        <div>
+          <label class="block text-gray-300 font-semibold mb-1">Or Upload Local Video File (Short Clips / MP4)</label>
+          <input type="file" id="local-video-file" accept="video/mp4,video/webm,video/quicktime" class="block w-full text-xs text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer">
+        </div>
+
+        <!-- Custom Video Thumbnail Input -->
+        <div class="pt-2 border-t border-white/10">
+          <label class="block text-purple-300 font-semibold mb-1"><i class="fa-solid fa-image mr-1"></i> Custom Video Thumbnail (Optional)</label>
+          <input type="text" id="video-thumb-url" placeholder="Thumbnail Image URL or Google Drive link" class="w-full bg-black/60 border border-white/15 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-purple-500 mb-2">
+          <input type="file" id="video-thumb-file" accept="image/*" class="block w-full text-xs text-gray-400 file:mr-4 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20 cursor-pointer">
+        </div>
+
+        <button onclick="handleAddVideo()" class="w-full bg-purple-600 hover:bg-purple-500 text-white py-2.5 rounded-lg font-bold transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i> Add Video to Gallery
+        </button>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="mt-6 pt-3 border-t border-white/10 flex justify-end flex-shrink-0">
+        <button onclick="toggleVideoModal()" class="bg-white text-black font-semibold text-xs px-5 py-2 rounded-lg hover:bg-gray-200 transition">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSCODE = "mahim2026";
+    let isAdmin = false;
+
+    const DEFAULT_PROJECTS = [
+      // --- Videos pinned first so they stand out at the top of the grid ---
+      {
+        id: 'vid-nns',
+        type: 'video',
+        title: 'National Nature Summit — Highlight Video',
+        videoUrl: 'nns.mp4',
+        cover: 'nns-thumbnail.png'
+      },
+      {
+        id: 'vid-ness-promo',
+        type: 'video',
+        title: 'National Earth & Space Summit — Promo',
+        videoUrl: 'ness-promo-1.mp4',
+        cover: 'ness-promo-thumbnail.png'
+      },
+
+      // --- Eco Rise series ---
+      { id: 'photo-eco-rise-banner', type: 'standalone', title: 'Eco Rise Banner', category: 'Photo', cover: 'eco-rise-banner.jpeg', images: ['eco-rise-banner.jpeg'] },
+      { id: 'photo-eco-rise-1', type: 'standalone', title: 'Eco Rise 1', category: 'Photo', cover: 'eco-rise-1.jpeg', images: ['eco-rise-1.jpeg'] },
+      { id: 'photo-eco-rise-2', type: 'standalone', title: 'Eco Rise 2', category: 'Photo', cover: 'eco-rise-2.jpeg', images: ['eco-rise-2.jpeg'] },
+      { id: 'photo-eco-rise-3', type: 'standalone', title: 'Eco Rise 3', category: 'Photo', cover: 'eco-rise-3.jpeg', images: ['eco-rise-3.jpeg'] },
+      { id: 'photo-rise-teaser', type: 'standalone', title: 'Rise Teaser', category: 'Photo', cover: 'rise-teaser.jpg', images: ['rise-teaser.jpg'] },
+
+      // --- Photosphere / photography series ---
+      { id: 'photo-photosphere-carousel', type: 'standalone', title: 'Photosphere Carousel', category: 'Photo', cover: 'photosphere-carousel.png', images: ['photosphere-carousel.png'] },
+      { id: 'photo-photosphere', type: 'standalone', title: 'Photosphere', category: 'Photo', cover: 'photosphere.jpeg', images: ['photosphere.jpeg'] },
+      { id: 'photo-photography-carousel', type: 'standalone', title: 'Photography Carousel', category: 'Photo', cover: 'photography-carousel.png', images: ['photography-carousel.png'] },
+      { id: 'photo-world-photography-day', type: 'standalone', title: 'World Photography Day', category: 'Photo', cover: 'world-photography-day.jpg', images: ['world-photography-day.jpg'] },
+      { id: 'photo-photowalk', type: 'standalone', title: 'Photowalk', category: 'Photo', cover: 'photowalk.jpg', images: ['photowalk.jpg'] },
+
+      // --- Recruitment posters series ---
+      { id: 'photo-div-lead-recruit', type: 'standalone', title: 'Divisional Lead Recruitment', category: 'Photo', cover: 'divisional-lead-recruitment.jpg', images: ['divisional-lead-recruitment.jpg'] },
+      { id: 'photo-div-lead-recruit-1', type: 'standalone', title: 'Divisional Lead Recruitment 1', category: 'Photo', cover: 'divisional-lead-recruitment-1.jpg', images: ['divisional-lead-recruitment-1.jpg'] },
+      { id: 'photo-div-lead-recruit-2', type: 'standalone', title: 'Divisional Lead Recruitment 2', category: 'Photo', cover: 'divisional-lead-recruitment-2.jpg', images: ['divisional-lead-recruitment-2.jpg'] },
+      { id: 'photo-div-lead-recruit-3', type: 'standalone', title: 'Divisional Lead Recruitment 3', category: 'Photo', cover: 'divisional-lead-recruitment-3.jpg', images: ['divisional-lead-recruitment-3.jpg'] },
+      { id: 'photo-graphic-designer-recruit', type: 'standalone', title: 'Graphic Designer Recruitment', category: 'Photo', cover: 'graphic-designer-recruitment.jpg', images: ['graphic-designer-recruitment.jpg'] },
+      { id: 'photo-intern-recruit', type: 'standalone', title: 'Intern Recruitment', category: 'Photo', cover: 'intern-recruitment.jpg', images: ['intern-recruitment.jpg'] },
+      { id: 'photo-research-team-recruit', type: 'standalone', title: 'Research Team Recruitment', category: 'Photo', cover: 'research-team-recruitment.jpg', images: ['research-team-recruitment.jpg'] },
+      { id: 'photo-rnd-recruit', type: 'standalone', title: 'R&D Recruitment', category: 'Photo', cover: 'rnd-recruitment.jpg', images: ['rnd-recruitment.jpg'] },
+      { id: 'photo-ca-recruit', type: 'standalone', title: 'CA Recruitment', category: 'Photo', cover: 'ca-recruitment.jpg', images: ['ca-recruitment.jpg'] },
+
+      // --- Victory Day series ---
+      { id: 'photo-victory-day', type: 'standalone', title: 'Victory Day', category: 'Photo', cover: 'victory-day.jpg', images: ['victory-day.jpg'] },
+      { id: 'photo-victory-day-1', type: 'standalone', title: 'Victory Day 1', category: 'Photo', cover: 'victory-day-1.jpg', images: ['victory-day-1.jpg'] },
+      { id: 'photo-victory-day-2', type: 'standalone', title: 'Victory Day 2', category: 'Photo', cover: 'victory-day-2.jpg', images: ['victory-day-2.jpg'] },
+
+      // --- National days & awareness posters ---
+      { id: 'photo-21st-feb', type: 'standalone', title: '21st February', category: 'Photo', cover: '21st-february.jpg', images: ['21st-february.jpg'] },
+      { id: 'photo-26th-march', type: 'standalone', title: '26th March', category: 'Photo', cover: '26th-march.jpg', images: ['26th-march.jpg'] },
+      { id: 'photo-bangla-new-year', type: 'standalone', title: 'Bangla New Year', category: 'Photo', cover: 'bangla-new-year.jpg', images: ['bangla-new-year.jpg'] },
+      { id: 'photo-bangla-new-year-1', type: 'standalone', title: 'Bangla New Year 1', category: 'Photo', cover: 'bangla-new-year-1.jpg', images: ['bangla-new-year-1.jpg'] },
+      { id: 'photo-intl-mother-lang-day', type: 'standalone', title: 'International Mother Language Day', category: 'Photo', cover: 'international-mother-language-day.jpg', images: ['international-mother-language-day.jpg'] },
+      { id: 'photo-intl-womens-day', type: 'standalone', title: "International Women's Day", category: 'Photo', cover: 'international-womens-day.jpg', images: ['international-womens-day.jpg'] },
+      { id: 'photo-intl-womens-day-1', type: 'standalone', title: "International Women's Day 1", category: 'Photo', cover: 'international-womens-day-1.jpg', images: ['international-womens-day-1.jpg'] },
+      { id: 'photo-ramadan-mubarak', type: 'standalone', title: 'Ramadan Mubarak', category: 'Photo', cover: 'ramadan-mubarak.jpg', images: ['ramadan-mubarak.jpg'] },
+      { id: 'photo-world-animal-day', type: 'standalone', title: 'World Animal Day', category: 'Photo', cover: 'world-animal-day.jpg', images: ['world-animal-day.jpg'] },
+      { id: 'photo-world-env-day', type: 'standalone', title: 'World Environment Day', category: 'Photo', cover: 'world-environment-day.jpg', images: ['world-environment-day.jpg'] },
+      { id: 'photo-world-env-day-1', type: 'standalone', title: 'World Environment Day 1', category: 'Photo', cover: 'world-environment-day-1.jpg', images: ['world-environment-day-1.jpg'] },
+      { id: 'photo-world-humanitarian-day', type: 'standalone', title: 'World Humanitarian Day', category: 'Photo', cover: 'world-humanitarian-day.jpg', images: ['world-humanitarian-day.jpg'] },
+      { id: 'photo-world-water-day', type: 'standalone', title: 'World Water Day', category: 'Photo', cover: 'world-water-day.jpg', images: ['world-water-day.jpg'] },
+      { id: 'photo-space-week', type: 'standalone', title: 'Space Week', category: 'Photo', cover: 'space-week.jpg', images: ['space-week.jpg'] },
+
+      // --- Event posters & campaign graphics ---
+      { id: 'photo-nns-poster', type: 'standalone', title: 'NNS Poster', category: 'Photo', cover: 'nns-poster.jpg', images: ['nns-poster.jpg'] },
+      { id: 'photo-voices-for-hope', type: 'standalone', title: 'Voices For Hope Poster', category: 'Photo', cover: 'voices-for-hope-poster.jpg', images: ['voices-for-hope-poster.jpg'] },
+      { id: 'photo-guest-poster', type: 'standalone', title: 'Guest Poster', category: 'Photo', cover: 'guest-poster.jpg', images: ['guest-poster.jpg'] },
+      { id: 'photo-commonwealth-carousel', type: 'standalone', title: 'Commonwealth Carousel', category: 'Photo', cover: 'commonwealth-carousel.png', images: ['commonwealth-carousel.png'] },
+      { id: 'photo-climate-quiz-carousel', type: 'standalone', title: 'Climate Quiz Carousel', category: 'Photo', cover: 'climate-quiz-carousel.png', images: ['climate-quiz-carousel.png'] },
+      { id: 'photo-turf-warz', type: 'standalone', title: 'Turf Warz', category: 'Photo', cover: 'turf-warz.png', images: ['turf-warz.png'] },
+      { id: 'photo-faq', type: 'standalone', title: 'FAQ', category: 'Photo', cover: 'faq.png', images: ['faq.png'] },
+      { id: 'photo-quote', type: 'standalone', title: 'Quote', category: 'Photo', cover: 'quote.jpg', images: ['quote.jpg'] },
+      { id: 'photo-the-blaze-star', type: 'standalone', title: 'The Blaze Star', category: 'Photo', cover: 'the-blaze-star.jpg', images: ['the-blaze-star.jpg'] },
+      { id: 'photo-astral-hunt', type: 'standalone', title: 'Astral Hunt', category: 'Photo', cover: 'astral-hunt.jpeg', images: ['astral-hunt.jpeg'] },
+
+      // --- Team & recognition graphics ---
+      { id: 'photo-executive-team', type: 'standalone', title: 'Executive Team', category: 'Photo', cover: 'executive-team.jpg', images: ['executive-team.jpg'] },
+      { id: 'photo-congrats-mahdi', type: 'standalone', title: 'Congrats Mahdi Al Wakil', category: 'Photo', cover: 'congrats-mahdi-al-wakil.jpg', images: ['congrats-mahdi-al-wakil.jpg'] },
+      { id: 'photo-congrats-mir', type: 'standalone', title: 'Congrats Mir Md. Ali', category: 'Photo', cover: 'congrats-mir-md-ali.jpg', images: ['congrats-mir-md-ali.jpg'] },
+      { id: 'photo-sheikh-akijuddin', type: 'standalone', title: 'Sheikh Akijuddin', category: 'Photo', cover: 'sheikh-akijuddin.jpg', images: ['sheikh-akijuddin.jpg'] },
+      { id: 'photo-10k-followers', type: 'standalone', title: '10K Followers', category: 'Photo', cover: '10k-followers.jpg', images: ['10k-followers.jpg'] },
+      { id: 'photo-email-sent', type: 'standalone', title: 'Email Sent', category: 'Photo', cover: 'email-sent.jpg', images: ['email-sent.jpg'] },
+      { id: 'photo-youcan-pure-earth', type: 'standalone', title: 'YOUCAN x Pure Earth', category: 'Photo', cover: 'youcan-x-pure-earth.jpg', images: ['youcan-x-pure-earth.jpg'] },
+
+      // --- Event coverage & photography ---
+      { id: 'photo-national-roundtable', type: 'standalone', title: 'National Roundtable Dialogue', category: 'Photo', cover: 'national-roundtable-dialogue.jpg', images: ['national-roundtable-dialogue.jpg'] },
+      { id: 'photo-ndc-minar-concert', type: 'standalone', title: 'NDC Minar Concert', category: 'Photo', cover: 'ndc-minar-concert.jpg', images: ['ndc-minar-concert.jpg'] },
+      { id: 'photo-research-workshop', type: 'standalone', title: 'Research Workshop', category: 'Photo', cover: 'research-workshop.jpg', images: ['research-workshop.jpg'] },
+      { id: 'photo-mental-wellbeing', type: 'standalone', title: 'Mental Well-Being Session', category: 'Photo', cover: 'mental-well-being-session.jpg', images: ['mental-well-being-session.jpg'] },
+      { id: 'photo-happy-hours', type: 'standalone', title: 'Happy Hours', category: 'Photo', cover: 'happy-hours.jpg', images: ['happy-hours.jpg'] },
+      { id: 'photo-july-graffiti', type: 'standalone', title: 'July Graffiti', category: 'Photo', cover: 'july-graffiti.jpg', images: ['july-graffiti.jpg'] },
+      { id: 'photo-sports-for-climate', type: 'standalone', title: 'Sports for Climate', category: 'Photo', cover: 'sports-for-climate.jpg', images: ['sports-for-climate.jpg'] },
+      { id: 'photo-youth-led-research', type: 'standalone', title: 'Youth Led Research UNESCO', category: 'Photo', cover: 'youth-led-research-unesco.jpg', images: ['youth-led-research-unesco.jpg'] }
+    ];
+
+    // --- INDEXEDDB STORAGE ENGINE ---
+    const DB_NAME = 'MahimPortfolioDB';
+    const STORE_NAME = 'portfolio_store';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function savePortfolioData(data) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put(data, 'projects');
+        return tx.complete;
+      } catch (err) {
+        console.error('Failed to save to IndexedDB:', err);
+      }
+    }
+
+    async function loadPortfolioData() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const request = store.get('projects');
+        return new Promise((resolve) => {
+          request.onsuccess = () => {
+            const res = request.result;
+            if (res && Array.isArray(res) && res.length > 0) {
+              resolve(res);
+            } else {
+              resolve(DEFAULT_PROJECTS);
+            }
+          };
+          request.onerror = () => resolve(DEFAULT_PROJECTS);
+        });
+      } catch (err) {
+        console.error('Failed to load from IndexedDB:', err);
+        return DEFAULT_PROJECTS;
+      }
+    }
+
+    async function saveAvatarData(data) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put(data, 'avatar');
+        return tx.complete;
+      } catch (err) {
+        console.error('Failed to save avatar to IndexedDB:', err);
+      }
+    }
+
+    async function loadAvatarData() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const request = store.get('avatar');
+        return new Promise((resolve) => {
+          request.onsuccess = () => resolve(request.result || null);
+          request.onerror = () => resolve(null);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function checkAdminAuth() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("admin") === ADMIN_PASSCODE) {
+        isAdmin = true;
+        localStorage.setItem("mahim_admin_auth", "true");
+      } else if (localStorage.getItem("mahim_admin_auth") === "true") {
+        isAdmin = true;
+      } else {
+        isAdmin = false;
+      }
+
+      if (isAdmin) {
+        document.body.classList.add("is-admin");
+      } else {
+        document.body.classList.remove("is-admin");
+      }
+
+      loadSavedAvatar();
+    }
+
+    function lockAdminMode() {
+      localStorage.removeItem("mahim_admin_auth");
+      isAdmin = false;
+      document.body.classList.remove("is-admin");
+      renderPortfolioGrid();
+      
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('admin')) {
+        url.searchParams.delete('admin');
+        window.history.replaceState({}, document.title, url.toString());
+      }
+    }
+
+    // Shortcut Listener: Ctrl + Shift + A
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        if (isAdmin) {
+          lockAdminMode();
+        } else {
+          const pass = prompt("Enter Admin Passcode:");
+          if (pass === ADMIN_PASSCODE) {
+            localStorage.setItem("mahim_admin_auth", "true");
+            isAdmin = true;
+            document.body.classList.add("is-admin");
+            renderPortfolioGrid();
+          } else if (pass !== null) {
+            // Incorrect passcode entered
+          }
+        }
+      }
+    });
+
+    async function loadSavedAvatar() {
+      const savedAvatar = await loadAvatarData();
+      const imgElem = document.getElementById("resume-profile-img");
+      if (imgElem) {
+        if (savedAvatar) {
+          imgElem.src = savedAvatar;
+        } else {
+          imgElem.src = "profile.png?v=2";
+        }
+      }
+    }
+
+    function toggleAvatarModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById("avatar-upload-modal");
+      modal.classList.toggle("hidden");
+    }
+
+    async function handleAvatarUrlUpdate() {
+      if (!isAdmin) return;
+      const input = document.getElementById("avatar-url-input");
+      const url = input.value.trim();
+      if (!url) return;
+
+      document.getElementById("resume-profile-img").src = url;
+      await saveAvatarData(url);
+      input.value = "";
+      toggleAvatarModal();
+    }
+
+    async function handleAvatarFileUpload(event) {
+      if (!isAdmin) return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const compressed = await compressImage(file, 400, 400, 0.85);
+        document.getElementById("resume-profile-img").src = compressed;
+        await saveAvatarData(compressed);
+        event.target.value = "";
+        toggleAvatarModal();
+      } catch (err) {
+        console.error("Avatar compression failed:", err);
+      }
+    }
+
+    async function resetAvatarToDefault() {
+      if (!isAdmin) return;
+      await saveAvatarData(null);
+      document.getElementById("resume-profile-img").src = "profile.png?v=2";
+      toggleAvatarModal();
+    }
+
+    let portfolioProjects = [];
+    let currentProjIndex = 0;
+    let currentImgIndex = 0;
+
+    function parseVideoSource(url) {
+      if (!url) return null;
+      const u = url.trim();
+
+      const ytMatch = u.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          type: 'youtube',
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`,
+          thumbUrl: `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`,
+          rawUrl: u
+        };
+      }
+
+      const vimeoMatch = u.match(/vimeo\.com\/(?:.*\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return {
+          type: 'vimeo',
+          embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+          thumbUrl: 'https://placehold.co/600x400/181818/ffffff?text=Vimeo+Video',
+          rawUrl: u
+        };
+      }
+
+      return {
+        type: 'direct_video',
+        embedUrl: u,
+        thumbUrl: 'https://placehold.co/600x400/181818/a855f7?text=Video+Clip',
+        rawUrl: u
+      };
+    }
+
+    function switchView(view) {
+      const resumeView = document.getElementById('resume-view');
+      const portfolioView = document.getElementById('portfolio-view');
+      const navResumeBtn = document.getElementById('nav-resume-btn');
+      const navBrandBtn = document.getElementById('nav-brand-btn');
+
+      if (view === 'resume') {
+        resumeView.classList.remove('hidden');
+        portfolioView.classList.add('hidden');
+        navResumeBtn.className = "text-white border-b-2 border-white pb-0.5 tracking-widest font-bold text-xs sm:text-sm";
+        navBrandBtn.className = "font-bold text-xs sm:text-sm tracking-[0.2em] uppercase text-gray-400 hover:text-white transition";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        portfolioView.classList.remove('hidden');
+        resumeView.classList.add('hidden');
+        navBrandBtn.className = "font-bold text-xs sm:text-sm tracking-[0.2em] uppercase text-white pb-0.5 border-b-2 border-white";
+        navResumeBtn.className = "text-gray-400 hover:text-white transition tracking-widest font-semibold text-xs sm:text-sm";
+        renderPortfolioGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    const GALLERY_SETS = [
+      ['LCOY Bangladesh 2026', /lcoy|delegate/],
+      ['Eco Rise', /eco[ -]rise|rise teaser/],
+      ['Bengal Delta Half Marathon', /marathon/],
+      ['Bangladesh at COP31', /cop31/],
+      ['BUP Hult', /hult/],
+      ['YOUCAN Community Representatives', /community representative/],
+      ['Recruitment', /recruit/],
+      ['Victory Day', /victory/],
+      ['National Days & Festivals', /21st|mother[ -]lang|26th|bangla new year|women|july|puja|ramadan/],
+      ['Photography', /photo(sphere|graphy|walk)/],
+      ['Climate & Awareness Days', /world|sdg|un water|space week|sports for climate|climate quiz/],
+      ['Summits & Events', /nns|summit|voices|roundtable|guest|commonwealth|turf|blaze|astral|happy hours|concert|workshop|mental|youth|pure earth/],
+      ['Team & Community', /executive|congrats|10k|email|faq|quote|sheikh|survey/]
+    ];
+    function setOf(proj) {
+      if (proj.type === 'video') return 'Videos';
+      const name = proj.title.toLowerCase();
+      const hit = GALLERY_SETS.find(([, rule]) => rule.test(name));
+      return hit ? hit[0] : 'More Work';
+    }
+
+    function renderPortfolioGrid() {
+      const grid = document.getElementById('portfolio-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (portfolioProjects.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-gray-400">
+            <i class="fa-solid fa-folder-open text-4xl mb-3 block opacity-40"></i>
+            <p>No portfolio items added yet.</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-3 admin-only">
+              <button onclick="togglePhotoModal()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-1.5"><i class="fa-solid fa-image"></i> Add Photos</button>
+              <button onclick="toggleVideoModal()" class="text-xs bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-1.5"><i class="fa-solid fa-video"></i> Add Video</button>
+              <button onclick="toggleImageModal()" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-1.5"><i class="fa-solid fa-folder-plus"></i> Add Project Group</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const order = ['Videos', ...GALLERY_SETS.map(x => x[0]), 'More Work'];
+      const rows = {};
+      const sorted = portfolioProjects.map((proj, pIdx) => ({ proj, pIdx, set: setOf(proj) }))
+        .sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || a.proj.title.localeCompare(b.proj.title, undefined, { numeric: true }));
+
+      sorted.forEach(({ proj, pIdx, set }) => {
+        if (!rows[set]) {
+          const section = document.createElement('div');
+          section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-[0.15em] text-gray-300 border-b border-white/10 pb-2 mb-4 px-2">${set}</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4 items-start"></div>`;
+          grid.appendChild(section);
+          rows[set] = section.lastElementChild;
+        }
+        const item = document.createElement('div');
+        item.className = 'gallery-item rounded-xl overflow-hidden bg-[#1e1e1e] border border-white/10 group cursor-pointer relative shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1';
+
+        item.onclick = () => openLightbox(pIdx, 0);
+
+        const deleteButtonHtml = isAdmin ? `
+          <button onclick="event.stopPropagation(); deleteProjectByIndex(${pIdx})" class="absolute top-2 right-2 bg-red-600/90 hover:bg-red-500 text-white w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition z-10 shadow" title="Delete Item">
+            <i class="fa-solid fa-trash-can text-[10px]"></i>
+          </button>
+        ` : '';
+
+        if (proj.missing) {
+          item.onclick = null;
+          item.innerHTML = `
+            <div class="aspect-[4/5] flex flex-col items-center justify-center text-center p-4 text-gray-500 border-2 border-dashed border-white/15 rounded-xl">
+              <i class="fa-solid ${proj.type === 'video' ? 'fa-video' : 'fa-image'} text-3xl mb-3"></i>
+              <p class="text-xs font-semibold text-gray-300">${proj.title}</p>
+              <p class="admin-only text-[10px] mt-2 break-all">Missing: ${proj._file || (proj._files || [])[0]}</p>
+            </div>${deleteButtonHtml}`;
+        } else if (proj.type === 'video') {
+          const vData = parseVideoSource(proj.videoUrl);
+          const thumb = proj.cover || (vData && vData.type !== 'direct_video' ? vData.thumbUrl : null);
+
+          let mediaHtml = '';
+          if (thumb) {
+            mediaHtml = `<img src="${thumb}" alt="${proj.title}" class="w-full h-auto object-cover block group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null; this.outerHTML='<video src=\\'${proj.videoUrl}#t=0.5\\' preload=\\'metadata\\' muted playsinline class=\\'w-full h-auto object-cover block\\'></video>';">`;
+          } else {
+            mediaHtml = `<video src="${proj.videoUrl}#t=0.5" preload="metadata" muted playsinline class="w-full h-auto object-cover block group-hover:scale-105 transition duration-500"></video>`;
+          }
+
+          item.innerHTML = `
+            <div class="relative overflow-hidden">
+              ${mediaHtml}
+              
+              <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-purple-600/90 text-white flex items-center justify-center text-lg shadow-xl group-hover:scale-110 transition duration-300">
+                  <i class="fa-solid fa-play ml-1"></i>
+                </div>
+              </div>
+
+              ${deleteButtonHtml}
+            </div>
+
+            <div class="p-3 bg-[#181818] border-t border-white/5 flex justify-between items-center">
+              <div>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-purple-400 block mb-0.5"><i class="fa-solid fa-video mr-1"></i> Video</span>
+                <h4 class="text-xs font-bold text-gray-200 truncate max-w-[180px]">${proj.title}</h4>
+              </div>
+            </div>
+          `;
+        } else if (proj.type === 'standalone') {
+          const coverUrl = proj.cover || (proj.images.length > 0 ? proj.images[0] : '');
+
+          item.innerHTML = `
+            <div class="relative overflow-hidden h-full">
+              <img src="${coverUrl}" alt="Photo" class="w-full h-auto object-cover block group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e1e1e/888888?text=Error';">
+              
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 items-center">
+                 <i class="fa-solid fa-expand text-white text-2xl mb-1"></i>
+                 <span class="text-[10px] text-gray-300 font-medium tracking-wide uppercase">View Photo</span>
+              </div>
+
+              ${deleteButtonHtml}
+            </div>
+          `;
+        } else {
+          const coverUrl = proj.cover || (proj.images.length > 0 ? proj.images[0] : '');
+          const count = proj.images.length;
+
+          item.innerHTML = `
+            <div class="relative overflow-hidden">
+              <img src="${coverUrl}" alt="${proj.title}" class="w-full h-auto object-cover block group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e1e1e/888888?text=Image+Not+Found';">
+              
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-1">${proj.category || 'Project Group'}</span>
+                <h3 class="text-sm font-bold text-white leading-snug">${proj.title}</h3>
+                <div class="mt-2 flex items-center justify-between text-[11px] text-gray-300">
+                  <span class="flex items-center gap-1.5"><i class="fa-solid fa-expand text-xs"></i> Expand</span>
+                  <span class="bg-white/20 px-2 py-0.5 rounded-full text-[10px]">${count} ${count === 1 ? 'Photo' : 'Photos'}</span>
+                </div>
+              </div>
+
+              <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1">
+                <i class="fa-regular fa-images text-[10px]"></i>
+                <span>${count}</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-[#181818] border-t border-white/5 flex justify-between items-center">
+              <div>
+                <h4 class="text-xs font-bold text-gray-200 truncate max-w-[150px]">${proj.title}</h4>
+                <p class="text-[11px] text-gray-400 truncate mt-0.5">${proj.category || 'Visual Design'}</p>
+              </div>
+              ${isAdmin ? `
+              <button onclick="event.stopPropagation(); deleteProjectByIndex(${pIdx})" class="text-gray-500 hover:text-red-400 transition" title="Delete Project">
+                 <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>` : ''}
+            </div>
+          `;
+        }
+
+        rows[set].appendChild(item);
+      });
+    }
+
+    function openLightbox(projIdx, imgIdx) {
+      if (!portfolioProjects[projIdx]) return;
+
+      currentProjIndex = projIdx;
+      currentImgIndex = imgIdx;
+
+      updateLightboxContent();
+      
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+
+      const wrapper = document.getElementById('lightbox-video-wrapper');
+      wrapper.innerHTML = '';
+      wrapper.classList.add('hidden');
+    }
+
+    function updateLightboxContent() {
+      const proj = portfolioProjects[currentProjIndex];
+      if (!proj) return;
+
+      const imgElem = document.getElementById('lightbox-image');
+      const videoWrapper = document.getElementById('lightbox-video-wrapper');
+      const rawBtn = document.getElementById('lightbox-open-raw');
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      const thumbContainer = document.getElementById('lightbox-thumbnails-container');
+
+      document.getElementById('lightbox-title').textContent = proj.title || 'Portfolio Work';
+
+      if (proj.type === 'video') {
+        imgElem.classList.add('hidden');
+        videoWrapper.classList.remove('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbContainer.innerHTML = '';
+
+        document.getElementById('lightbox-counter').textContent = '1 / 1';
+        
+        const vData = parseVideoSource(proj.videoUrl);
+        if (vData) {
+          rawBtn.href = vData.rawUrl;
+          if (vData.type === 'direct_video') {
+            videoWrapper.innerHTML = `<video src="${vData.embedUrl}" controls autoplay class="w-full max-h-[70vh] rounded-lg shadow-2xl"></video>`;
+          } else {
+            videoWrapper.innerHTML = `<iframe src="${vData.embedUrl}" class="w-full h-full rounded-lg shadow-2xl border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          }
+        }
+      } else {
+        videoWrapper.innerHTML = '';
+        videoWrapper.classList.add('hidden');
+        imgElem.classList.remove('hidden');
+
+        const total = proj.images ? proj.images.length : 1;
+        currentImgIndex = currentImgIndex >= 0 && currentImgIndex < total ? currentImgIndex : 0;
+        
+        document.getElementById('lightbox-counter').textContent = `${currentImgIndex + 1} / ${total}`;
+
+        const imgUrl = proj.images[currentImgIndex];
+        imgElem.src = imgUrl;
+        rawBtn.href = imgUrl;
+
+        if (total > 1) {
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+
+          thumbContainer.innerHTML = '';
+          proj.images.forEach((src, idx) => {
+            const thumb = document.createElement('button');
+            const isSelected = idx === currentImgIndex;
+            thumb.className = `w-12 h-12 rounded-lg overflow-hidden border-2 transition flex-shrink-0 ${isSelected ? 'border-indigo-500 scale-105 opacity-100' : 'border-transparent opacity-50 hover:opacity-100'}`;
+            thumb.onclick = () => {
+              currentImgIndex = idx;
+              updateLightboxContent();
+            };
+            thumb.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+            thumbContainer.appendChild(thumb);
+          });
+        } else {
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          thumbContainer.innerHTML = '';
+        }
+      }
+    }
+
+    function nextLightboxImage() {
+      const proj = portfolioProjects[currentProjIndex];
+      if (!proj || !proj.images) return;
+      currentImgIndex = (currentImgIndex + 1) % proj.images.length;
+      updateLightboxContent();
+    }
+
+    function prevLightboxImage() {
+      const proj = portfolioProjects[currentProjIndex];
+      if (!proj || !proj.images) return;
+      currentImgIndex = (currentImgIndex - 1 + proj.images.length) % proj.images.length;
+      updateLightboxContent();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextLightboxImage();
+        if (e.key === 'ArrowLeft') prevLightboxImage();
+      }
+    });
+
+    function toggleVideoModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('video-upload-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function generateVideoThumbnail(fileOrUrl) {
+      return new Promise((resolve) => {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        
+        const src = typeof fileOrUrl === 'string' ? fileOrUrl : URL.createObjectURL(fileOrUrl);
+        video.src = src;
+
+        video.onloadedmetadata = () => {
+          video.currentTime = Math.min(0.5, video.duration / 2 || 0.5);
+        };
+
+        video.onseeked = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 360;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+            if (typeof fileOrUrl !== 'string') URL.revokeObjectURL(src);
+            resolve(dataUrl);
+          } catch (e) {
+            if (typeof fileOrUrl !== 'string') URL.revokeObjectURL(src);
+            resolve(null);
+          }
+        };
+
+        video.onerror = () => {
+          if (typeof fileOrUrl !== 'string') URL.revokeObjectURL(src);
+          resolve(null);
+        };
+      });
+    }
+
+    async function handleAddVideo() {
+      if (!isAdmin) return;
+      const titleInput = document.getElementById('video-title');
+      const urlInput = document.getElementById('video-url');
+      const fileInput = document.getElementById('local-video-file');
+      const thumbUrlInput = document.getElementById('video-thumb-url');
+      const thumbFileInput = document.getElementById('video-thumb-file');
+
+      const title = titleInput.value.trim() || 'Video Project';
+      const url = urlInput.value.trim();
+      const videoFile = fileInput.files ? fileInput.files[0] : null;
+      const thumbUrl = thumbUrlInput.value.trim();
+      const thumbFile = thumbFileInput.files ? thumbFileInput.files[0] : null;
+
+      if (!url && !videoFile) {
+        return;
+      }
+
+      let coverData = '';
+
+      if (thumbFile) {
+        try {
+          coverData = await compressImage(thumbFile, 1200, 1200, 0.75);
+        } catch (e) {
+          console.warn('Thumbnail processing failed:', e);
+        }
+      } else if (thumbUrl) {
+        coverData = thumbUrl;
+      }
+
+      if (videoFile) {
+        if (!coverData) {
+          coverData = await generateVideoThumbnail(videoFile) || '';
+        }
+
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          portfolioProjects.unshift({
+            id: 'vid-' + Date.now(),
+            type: 'video',
+            title: title,
+            videoUrl: e.target.result,
+            cover: coverData
+          });
+          await saveAndRefresh();
+          toggleVideoModal();
+          resetVideoInputs();
+        };
+        reader.readAsDataURL(videoFile);
+      } else {
+        const vData = parseVideoSource(url);
+        if (!coverData && vData && vData.thumbUrl) {
+          coverData = vData.thumbUrl;
+        }
+
+        portfolioProjects.unshift({
+          id: 'vid-' + Date.now(),
+          type: 'video',
+          title: title,
+          videoUrl: url,
+          cover: coverData
+        });
+        await saveAndRefresh();
+        toggleVideoModal();
+        resetVideoInputs();
+      }
+    }
+
+    function resetVideoInputs() {
+      document.getElementById('video-title').value = '';
+      document.getElementById('video-url').value = '';
+      document.getElementById('local-video-file').value = '';
+      document.getElementById('video-thumb-url').value = '';
+      document.getElementById('video-thumb-file').value = '';
+    }
+
+    function toggleImageModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('edit-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        populateProjectDropdown();
+        renderProjectImageList();
+      }
+    }
+
+    function populateProjectDropdown() {
+      const select = document.getElementById('target-project-select');
+      if (!select) return;
+      select.innerHTML = '';
+
+      const groupProjects = portfolioProjects.filter(p => p.type !== 'standalone' && p.type !== 'video');
+
+      if (groupProjects.length === 0) {
+        select.innerHTML = '<option value="">No project groups created yet</option>';
+        return;
+      }
+
+      groupProjects.forEach((proj) => {
+        const originalIdx = portfolioProjects.indexOf(proj);
+        const opt = document.createElement('option');
+        opt.value = originalIdx;
+        opt.textContent = `${proj.title} (${proj.images.length} photos)`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderProjectImageList() {
+      const select = document.getElementById('target-project-select');
+      const list = document.getElementById('modal-img-list');
+      const count = document.getElementById('modal-img-count');
+      if (!select || !list) return;
+
+      const projIdx = parseInt(select.value);
+      list.innerHTML = '';
+
+      if (isNaN(projIdx) || !portfolioProjects[projIdx]) {
+        if (count) count.textContent = '0';
+        list.innerHTML = '<p class="text-xs text-gray-500 py-2">Select or create a project group above.</p>';
+        return;
+      }
+
+      const proj = portfolioProjects[projIdx];
+      if (count) count.textContent = proj.images ? proj.images.length : 0;
+
+      if (!proj.images || proj.images.length === 0) {
+        list.innerHTML = '<p class="text-xs text-gray-500 py-2">No photos in this project yet.</p>';
+        return;
+      }
+
+      proj.images.forEach((imgUrl, imgIdx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 bg-black/60 p-2 rounded-lg text-xs border border-white/5';
+        row.innerHTML = `
+          <div class="flex items-center gap-2 overflow-hidden flex-1">
+            <img src="${imgUrl}" class="w-8 h-8 rounded object-cover flex-shrink-0 bg-gray-800" onerror="this.src='https://placehold.co/100?text=Err'">
+            <span class="truncate text-gray-300 text-[11px] font-mono">${imgUrl}</span>
+          </div>
+          <button onclick="removeImageFromProject(${projIdx}, ${imgIdx})" class="text-red-400 hover:text-red-300 p-1 flex-shrink-0" title="Delete Photo">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    async function addNewProjectGroup() {
+      if (!isAdmin) return;
+      const titleInput = document.getElementById('new-project-title');
+      const catInput = document.getElementById('new-project-category');
+
+      const title = titleInput.value.trim();
+      const category = catInput.value.trim() || 'Visual Design';
+
+      if (!title) return;
+
+      const newProj = {
+        id: 'proj-' + Date.now(),
+        title: title,
+        category: category,
+        cover: '',
+        images: []
+      };
+
+      portfolioProjects.unshift(newProj);
+      await saveAndRefresh();
+
+      titleInput.value = '';
+      catInput.value = '';
+      populateProjectDropdown();
+      document.getElementById('target-project-select').value = 0;
+      renderProjectImageList();
+    }
+
+    async function addImageToSelectedProject() {
+      if (!isAdmin) return;
+      const select = document.getElementById('target-project-select');
+      const urlInput = document.getElementById('new-image-url');
+      const projIdx = parseInt(select.value);
+
+      if (isNaN(projIdx) || !portfolioProjects[projIdx]) return;
+
+      const rawUrl = urlInput.value.trim();
+      if (!rawUrl) return;
+
+      portfolioProjects[projIdx].images.push(rawUrl);
+
+      if (!portfolioProjects[projIdx].cover) {
+        portfolioProjects[projIdx].cover = rawUrl;
+      }
+
+      await saveAndRefresh();
+      urlInput.value = '';
+      populateProjectDropdown();
+      select.value = projIdx;
+      renderProjectImageList();
+    }
+
+    async function removeImageFromProject(projIdx, imgIdx) {
+      if (!isAdmin) return;
+      if (!portfolioProjects[projIdx]) return;
+      portfolioProjects[projIdx].images.splice(imgIdx, 1);
+
+      if (portfolioProjects[projIdx].images.length > 0) {
+        portfolioProjects[projIdx].cover = portfolioProjects[projIdx].images[0];
+      } else {
+        portfolioProjects[projIdx].cover = '';
+      }
+
+      await saveAndRefresh();
+      populateProjectDropdown();
+      document.getElementById('target-project-select').value = projIdx;
+      renderProjectImageList();
+    }
+
+    async function deleteSelectedProject() {
+      if (!isAdmin) return;
+      const select = document.getElementById('target-project-select');
+      const projIdx = parseInt(select.value);
+
+      if (isNaN(projIdx) || !portfolioProjects[projIdx]) return;
+
+      portfolioProjects.splice(projIdx, 1);
+      await saveAndRefresh();
+      populateProjectDropdown();
+      renderProjectImageList();
+    }
+
+    async function resetDefaultProjects() {
+      if (!isAdmin) return;
+      portfolioProjects = [...DEFAULT_PROJECTS];
+      await saveAndRefresh();
+      populateProjectDropdown();
+      renderProjectImageList();
+    }
+
+    async function deleteProjectByIndex(idx) {
+      if (!isAdmin) return;
+      portfolioProjects.splice(idx, 1);
+      await saveAndRefresh();
+      const modal = document.getElementById('edit-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        populateProjectDropdown();
+        renderProjectImageList();
+      }
+    }
+
+    async function saveAndRefresh() {
+      await savePortfolioData(portfolioProjects);
+      renderPortfolioGrid();
+    }
+
+    function compressImage(file, maxWidth = 1200, maxHeight = 1200, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth || height > maxHeight) {
+              if (width / height > maxWidth / maxHeight) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              } else {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(compressedDataUrl);
+          };
+          img.onerror = () => reject(new Error("Image load error"));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error("File read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileUpload(event) {
+      if (!isAdmin) return;
+      const select = document.getElementById('target-project-select');
+      const projIdx = parseInt(select.value);
+
+      if (isNaN(projIdx) || !portfolioProjects[projIdx]) {
+        event.target.value = '';
+        return;
+      }
+
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const compressedDataUrl = await compressImage(file);
+        portfolioProjects[projIdx].images.push(compressedDataUrl);
+
+        if (!portfolioProjects[projIdx].cover) {
+          portfolioProjects[projIdx].cover = compressedDataUrl;
+        }
+
+        await saveAndRefresh();
+        event.target.value = '';
+        populateProjectDropdown();
+        select.value = projIdx;
+        renderProjectImageList();
+      } catch (err) {
+        console.error("File upload error:", err);
+      }
+    }
+
+    function togglePhotoModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('photo-upload-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    const dropZone = document.getElementById('drop-zone');
+    const bulkFileInput = document.getElementById('bulk-file-upload');
+
+    if (dropZone && bulkFileInput) {
+      dropZone.addEventListener('click', () => bulkFileInput.click());
+      
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-emerald-500', 'bg-black/60');
+        dropZone.classList.remove('border-gray-500', 'bg-black/40');
+      });
+
+      dropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-emerald-500', 'bg-black/60');
+        dropZone.classList.add('border-gray-500', 'bg-black/40');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-emerald-500', 'bg-black/60');
+        dropZone.classList.add('border-gray-500', 'bg-black/40');
+        
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          handleBulkFiles(e.dataTransfer.files);
+        }
+      });
+
+      bulkFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleBulkFiles(e.target.files);
+        }
+      });
+    }
+
+    async function handleBulkFiles(files) {
+      if (!isAdmin) return;
+      const fileArray = Array.from(files).filter(file => file.type.startsWith('image/'));
+      if (fileArray.length === 0) return;
+
+      const statusElem = document.getElementById('drop-zone-status');
+      if (statusElem) {
+        statusElem.innerHTML = `
+          <i class="fa-solid fa-spinner fa-spin text-3xl text-emerald-400 mb-2"></i>
+          <p class="text-xs font-semibold text-emerald-400">Processing ${fileArray.length} photo(s)...</p>
+        `;
+      }
+
+      for (const file of fileArray) {
+        try {
+          const compressedDataUrl = await compressImage(file, 1200, 1200, 0.75);
+          portfolioProjects.unshift({
+            id: 'photo-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7),
+            type: 'standalone',
+            title: file.name ? file.name.replace(/\.[^/.]+$/, "") : 'Photo',
+            category: 'Photo',
+            cover: compressedDataUrl,
+            images: [compressedDataUrl]
+          });
+        } catch (err) {
+          console.error("Bulk compression error:", err);
+        }
+      }
+
+      await saveAndRefresh();
+      togglePhotoModal();
+      
+      if (statusElem) {
+        statusElem.innerHTML = `
+          <i class="fa-solid fa-images text-4xl text-gray-400 mb-3"></i>
+          <p class="text-sm font-semibold">Drag & Drop photos here</p>
+          <p class="text-xs text-gray-500 mt-1">or click to browse files</p>
+        `;
+      }
+
+      const bulkInput = document.getElementById('bulk-file-upload');
+      if (bulkInput) bulkInput.value = '';
+    }
+
+    // --- DacooZ Gear Facebook page: paste the link between the quotes ---
+    const DACOOZ_URL = "";
+
+    // --- NEW MEDIA ---
+    // File names are listed without extensions. Put the files next to index.html;
+    // any item whose file is missing is simply not shown.
+    const NEW_VIDEOS = [
+      ['ECO-RISE 2026', 'Eco Rise 2026'],
+      ['BUP Hult Interview Reel', 'BUP Hult Interview Reel']
+    ];
+    const NEW_PHOTOS = [
+      'LCOY Call for Partnership', 'LCOY Page is Live', 'LCOY Coorganizers', 'LCOY Quote', 'LCOY Partners',
+      'LCOY Reg Live', 'LCOY Reg Deadline', 'delegate-reg-closed', 'LCOY Venue 1', 'LCOY Venue 2',
+      'ECO RISE Reg Live', 'BUP Hult 1', 'BUP Hult 2', 'Bangladesh at COP31 post2', 'Bangladesh at COP31 post5',
+      'Congrats Post', 'Puja Post', 'Coming Soon Marathon', 'Bengal Delta Half Marathon (1)',
+      'Bengal Delta Half Marathon Date', 'Bengal Delta Half Marathon Location',
+      'bengal-delta-promotion-1', 'bengal-delta-promotion-2', 'SDG Celebration', 'UN Water', 'Youcan Survey',
+      'Community Representatives', 'Community Representative 1', 'Community Representative 2',
+      'Community Representative 3', 'Community Representative 4', 'Community Representative 5'
+    ];
+    const RENAMED_TITLES = {
+      'delegate-reg-closed': 'LCOY Delegate Registration Closed',
+      'bengal-delta-promotion-1': 'Bengal Delta Half Marathon Promotion 1',
+      'bengal-delta-promotion-2': 'Bengal Delta Half Marathon Promotion 2'
+    };
+
+    // Every listed file gets its own entry, so it has a frame before it is uploaded
+    (function addListedMedia() {
+      const videos = NEW_VIDEOS.map(([file, title]) => ({ id: 'vid-new-' + file, type: 'video', title, videoUrl: file + '.mp4' }));
+      const photos = NEW_PHOTOS.map(file => ({ id: 'photo-new-' + file, type: 'standalone', title: RENAMED_TITLES[file] || file, category: 'Photo', cover: file + '.jpg', images: [file + '.jpg'] }));
+      const at = DEFAULT_PROJECTS.findIndex(p => p.type !== 'video');
+      DEFAULT_PROJECTS.splice(at, 0, ...videos, ...photos);
+    })();
+
+    const PHOTO_TYPES = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+    const VIDEO_TYPES = ['.mp4', '.MP4', '.webm', '.mov', '.MOV'];
+    const isLocalFile = x => !!x && !/^(data:|blob:|https?:|\/\/)/i.test(x);
+
+    async function fileExists(url, isVideo) {
+      if (location.protocol.startsWith('http')) {
+        try {
+          const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+          return r.ok && !(r.headers.get('content-type') || '').includes('text/html');
+        } catch (e) { return false; }
+      }
+      return new Promise(resolve => {
+        const el = isVideo ? document.createElement('video') : new Image();
+        if (isVideo) el.onloadedmetadata = () => resolve(true); else el.onload = () => resolve(true);
+        el.onerror = () => resolve(false);
+        el.src = url;
+      });
+    }
+
+    // Finds the real file whatever its extension is
+    async function findFile(original, isVideo) {
+      const m = original.match(/^(.*?)(\.[A-Za-z0-9]+)?$/);
+      let name = m[1]; try { name = decodeURIComponent(name); } catch (e) {}
+      const types = isVideo ? VIDEO_TYPES : PHOTO_TYPES;
+      for (const ext of [m[2], ...types.filter(t => t !== m[2])].filter(Boolean)) {
+        const url = encodeURIComponent(name) + ext;
+        if (await fileExists(url, isVideo)) return url;
+      }
+      return null;
+    }
+
+    async function resolveProject(p) {
+      if (p.type === 'video') {
+        const src = p._file || p.videoUrl;
+        if (!isLocalFile(src)) return;
+        const url = await findFile(src, true);
+        p._file = src; p.missing = !url; p.videoUrl = url || src;
+        const thumb = p._thumb || p.cover;
+        if (isLocalFile(thumb)) { p._thumb = thumb; p.cover = (await findFile(thumb, false)) || ''; }
+      } else {
+        const list = p._files || p.images;
+        if (!list || !list.length || !list.every(isLocalFile)) return;
+        const urls = await Promise.all(list.map(x => findFile(x, false)));
+        p._files = list; p.images = urls.map((u, i) => u || list[i]);
+        p.cover = p.images[0]; p.missing = !urls.some(Boolean);
+      }
+    }
+
+    async function loadMedia() {
+      // Browsers holding saved edits also receive newly listed items, once
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem('mahim_seen_media') || '[]'); } catch (e) {}
+      const listed = DEFAULT_PROJECTS.filter(p => p.id.includes('-new-'));
+      if (portfolioProjects !== DEFAULT_PROJECTS) {
+        const fresh = listed.filter(n => !seen.includes(n.id) && !portfolioProjects.some(p => p.id === n.id));
+        if (fresh.length) {
+          const at = portfolioProjects.findIndex(p => p.type !== 'video');
+          portfolioProjects.splice(at < 0 ? portfolioProjects.length : at, 0, ...fresh);
+          await savePortfolioData(portfolioProjects);
+        }
+      }
+      try { localStorage.setItem('mahim_seen_media', JSON.stringify(listed.map(n => n.id))); } catch (e) {}
+      await Promise.all(portfolioProjects.map(resolveProject));
+      renderPortfolioGrid();
+    }
+
+    // --- PAGE ADDRESSES: /resume and /portfolio ---
+    const usesHash = location.protocol === 'file:';
+    function currentRoute() {
+      const where = usesHash ? location.hash : location.pathname;
+      return /portfolio/i.test(where) ? 'portfolio' : 'resume';
+    }
+    function setRoute(view, replace) {
+      const url = usesHash ? '#/' + view : '/' + view + location.search;
+      try { history[replace ? 'replaceState' : 'pushState']({}, '', url); } catch (e) {}
+      document.title = 'Md Mahim Modassir | ' + (view === 'resume' ? 'Resume' : 'Portfolio');
+    }
+    function goTo(view) {
+      if (view !== currentRoute()) setRoute(view);
+      switchView(view);
+    }
+    window.addEventListener('popstate', () => {
+      if (!document.getElementById('lightbox-modal').classList.contains('hidden')) closeLightbox();
+      switchView(currentRoute());
+      setRoute(currentRoute(), true);
+    });
+
+    function linkDacooz() {
+      const el = document.getElementById('dacooz-name');
+      if (el && DACOOZ_URL) el.innerHTML = `<a href="${DACOOZ_URL}" target="_blank" rel="noopener noreferrer" class="hover:underline">${el.textContent}</a>`;
+    }
+
+    window.onload = async function() {
+      checkAdminAuth();
+      portfolioProjects = await loadPortfolioData();
+      renderPortfolioGrid();
+      const view = currentRoute();
+      setRoute(view, true);
+      switchView(view);
+      linkDacooz();
+      await loadMedia();
+    };
+  </script>
+</body>
+</html>
