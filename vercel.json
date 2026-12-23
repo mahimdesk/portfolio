@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://mahimdesk.github.io/portfolio/:path*",
+      "permanent": false
+    }
+  ]
+}
